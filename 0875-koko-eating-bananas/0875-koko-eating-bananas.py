@@ -1,16 +1,15 @@
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
-        low, high=1, max(piles)
-        res=high
-        while low<=high:
-            mid=low+(high-low)//2
-            hours=0
-            for p in piles:
-                hours+=(p+mid-1)//mid
-            if hours<=h:
-                res=min(res, mid)
-                high=mid-1
+        minSpeed, maxSpeed=1, max(piles)
+        while minSpeed<maxSpeed:
+            mid=minSpeed+(maxSpeed-minSpeed)//2
+            if self.canEat(piles, h, mid):
+                maxSpeed=mid
             else:
-                low=mid+1    
-        return res        
-
+                minSpeed=mid+1
+        return minSpeed
+    def canEat(self,piles, h, speed):
+        hours=0
+        for pile in piles:
+            hours+=math.ceil(pile/speed)
+        return hours<=h
