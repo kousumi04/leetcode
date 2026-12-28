@@ -5,24 +5,24 @@
 #         self.next = next
 class Solution:
     def reorderList(self, head: Optional[ListNode]) -> None:
-        slow, fast=head, head.next
-        while fast and fast.next:
+        slow=fast=head
+        while fast!=None and fast.next!=None:
             slow=slow.next
             fast=fast.next.next
-        #spliting from the middle 
-        second=slow.next
-        # pointing the middle element's next to null
-        # reverse second half
-        prev=slow.next=None
-        while second:
-            temp=second.next
-            second.next=prev
-            prev=second
-            second=temp
-        # merge two halfs
-        first, second=head, prev
-        while second:
-            temp1, temp2=first.next, second.next
-            first.next=second
-            second.next=temp1
-            first, second=temp1, temp2
+        mid=slow
+        curr=slow.next
+        prev=None
+        while curr!=None and curr.next!=None:
+            prev=curr.next
+            curr.next=prev.next
+            prev.next=mid.next
+            mid.next=prev
+        slow=head
+        fast=mid.next
+        while fast!=None:
+            mid.next=fast.next
+            fast.next=slow.next
+            slow.next=fast
+            slow=fast.next
+            fast=mid.next
+        return head
